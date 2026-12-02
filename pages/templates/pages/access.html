@@ -1,0 +1,49 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}权限认证{% endblock %}
+
+{% block res %}<link rel="stylesheet" href="{% static 'css/sections.css' %}" />{% endblock %}
+
+{% block header %}权限认证{% endblock %}
+
+{% block content %}
+
+<form id="maintenance">
+  {% csrf_token %}
+  <p class="text-center">
+    <label for="password">维护人员通行密码:</label>
+    <input type="password" id="password" name="password" />
+    <button type="submit">提交</button>
+  </p>
+</form>
+
+{% endblock %}
+
+{% block script %}
+
+<script>
+
+    const form = document.forms['maintenance'];
+
+    form.onsubmit = async e => {
+        e.preventDefault();
+
+        var response = await fetch('{% url "pages:access" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                password: form['password'].value
+            })
+        });
+        var responseData = await response.json();
+
+        alert(`密码${['错误', '正确，返回维护页面以访问'][+responseData['access']]}`)
+    };
+
+</script>
+
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Notanote 查分器{% endblock %}
+
+{% block header %}Notanote 查分器{% endblock %}
+
+{% block script %}
+
+<script>
+    window.location.href = "{% url 'pages:notanote_best' %}";
+</script>
+
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="description" content="大松的个人网站">
+
+    {% load static %}
+
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}" />
+
+    <title>{% block title %}{% endblock %} - 大松的个人网站</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css" />
+
+    <script defer src="https://vercount.one/js"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NF4X7Z6N5L"></script>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+
+    {% block res %}{% endblock %}
+
+  </head>
+
+  <body>
+
+    <div id="container">
+
+      <header><h1 class="text-light">{% block header %}{% endblock %}</h1></header>
+
+      <nav id="navbar1">
+        <ul>
+          <li><a href="{% url 'pages:index' %}">首页</a></li>
+          <li><a href="{% url 'pages:fanmade_charts' %}">自制谱</a></li>
+          <li><a href="{% url 'pages:phira' %}">Phira 工具</a></li>
+          <li><a href="{% url 'pages:phizone' %}">PhiZone 工具</a></li>
+          <li><a href="{% url 'pages:notanote' %}">Notanote 工具</a></li>
+          <li><a href="{% url 'pages:posts_index' %}">帖子</a></li>
+          <li><a href="{% url 'pages:bookshelf' %}">书架</a></li>
+        </ul>
+        <ul>
+          <li><a href="{% url 'pages:special_thanks' %}">特别感谢</a></li>
+          <li><strong><a href="{% url 'pages:introduction' %}">联系 & 反馈</a></strong></li>
+        </ul>
+      </nav>
+
+      <nav id="navbar2">
+        <ul>
+          <li><a href="{% url 'pages:index' %}">首页</a></li>
+          <li><a>音游<span class="fa-solid fa-chevron-right"></span></a>
+            <ul>
+              <li><a href="{% url 'pages:fanmade_charts' %}">自制谱</a></li>
+              <li><a href="{% url 'pages:phira' %}">Phira 工具</a></li>
+              <li><a href="{% url 'pages:phizone' %}">PhiZone 工具</a></li>
+              <li><a href="{% url 'pages:notanote' %}">Notanote 工具</a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'pages:posts_index' %}">帖子</a></li>
+          <li><a href="{% url 'pages:bookshelf' %}">书架</a></li>
+        </ul>
+        <ul>
+          <li><a href="{% url 'pages:special_thanks' %}">特别感谢</a></li>
+          <li><strong><a href="{% url 'pages:introduction' %}">联系 & 反馈</a></strong></li>
+        </ul>
+      </nav>
+
+      <nav id="navbar3">
+        <ul>
+          <li><a id="menu-button"><span class="fa-solid fa-bars"></span></a></li>
+          <li><a href="{% url 'pages:index' %}">首页</a></li>
+          <li><a href="{% url 'pages:posts_index' %}">帖子</a></li>
+        </ul>
+        <ul>
+          <li><strong><a href="{% url 'pages:introduction' %}">联系 & 反馈</a></strong></li>
+        </ul>
+      </nav>
+
+      <nav id="nav-side">
+        <h2>菜单</h2>
+        <div id="quit-menu-button"><span class="fa-solid fa-xmark"></span></div>
+        <ul>
+          <li><h3>音游</h3></li>
+          <li><a href="{% url 'pages:fanmade_charts' %}">自制谱<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><a href="{% url 'pages:phira' %}">Phira 工具<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><a href="{% url 'pages:phizone' %}">PhiZone 工具<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><a href="{% url 'pages:notanote' %}">Notanote 工具<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><h3>其他</h3></li>
+          <li><a href="{% url 'pages:posts_index' %}">帖子<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><a href="{% url 'pages:bookshelf' %}">书架<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><a href="{% url 'pages:special_thanks' %}">特别感谢<span class="fa-solid fa-chevron-right"></span></a></li>
+          <li><strong><a href="{% url 'pages:introduction' %}">联系 & 反馈<span class="fa-solid fa-chevron-right"></span></a></strong></li>
+        </ul>
+      </nav>
+
+      <section id="pinned">
+        <p class="margin-0 font-size-x-large">喜欢本站？<a href="https://afdian.com/a/dason">打赏作者</a></p>
+        <p class="text-muted margin-0"><b>宣传</b>：<a href="https://www.rankhub.cc">RankHub</a> 是一个一站式的音游数据聚合平台，支持多个音游，内有查分、谱面确认、音游地图等多种功能，目前可在 iOS（Testflight）、Android 平台下载。欢迎加入 QQ 交流群：<a href="https://qm.qq.com/q/RwNZHWdMES">1093488520</a>。</p>
+      </section>
+
+      <main class="bg-light">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="text-light">
+
+        <div id="counter">
+          <p id="vercount_container_site_pv">本站总访问量 <span id="vercount_value_site_pv"></span> 次</p>
+          <p id="vercount_container_site_uv">本站总访客量 <span id="vercount_value_site_uv"></span> 人</p>
+          <p id="vercount_container_page_pv">本页总访问量 {% block page_pv %}{% endblock %} 次</p>
+        </div>
+
+        <p id="runtime"></p>
+
+        <div class="text-center">
+          <img src="{% static 'mps.png' %}" class="margin-0" alt="公安部" />
+          <a href="http://beian.miit.gov.cn/" class="link-light">沪ICP备2024097620号</a>
+        </div>
+
+      </footer>
+
+    </div>
+
+    <script>
+
+        // Highlight all codes
+        hljs.highlightAll();
+
+        // Google Analytics
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NF4X7Z6N5L');
+
+        // Fetch JSON data
+        async function fetchJson(url) {
+            const response = await fetch(url);
+            return await response.json();
+        }
+
+        // Show the website runtime
+        const runtime = Math.floor((new Date() - new Date(2025, 2, 15)) / 86400000);
+        document.getElementById('runtime').textContent = `本网站已运行 ${runtime} 天`;
+
+        //
+
+        document.querySelectorAll('#navbar2 li:has(.fa-chevron-right)').forEach((item) => {
+            item.onclick = () => { item.classList.toggle('open'); };
+        });
+
+        // Side navigation
+        document.getElementById('menu-button').onclick = () => {
+            document.getElementById('nav-side').style.right = '0';
+            document.getElementsByTagName('body')[0].style.overflow = 'hidden';
+        };
+
+        document.getElementById('quit-menu-button').onclick = () => {
+            document.getElementById('nav-side').style.right = '-100%';
+            delete document.getElementsByTagName('body')[0].style.removeProperty('overflow');
+        };
+
+    </script>
+
+    {% block script %}{% endblock %}
+
+  </body>
+
+</html>
