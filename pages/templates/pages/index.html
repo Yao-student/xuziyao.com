@@ -1,0 +1,109 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}首页{% endblock %}
+
+{% block res %}
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/articles.css' %}" />
+{% endblock %}
+
+{% block header %}大松的个人网站{% endblock %}
+
+{% block content %}
+
+<p class="text-center font-size-x-large"><b>欢迎来到我的个人网站，这是我的 <a href="{% url 'pages:introduction' %}">自我介绍</a>。</b></h2>
+
+<p class="text-center font-size-large"><a href="{% url 'pages:changelog' %}">更新日志</a></p>
+
+<hr />
+
+<nav id="nav-index">
+
+  <h2>导航</h2>
+
+  <section>
+    <h3>音游</h3>
+    <ul>
+      <li><a href="{% url 'pages:fanmade_charts' %}">自制谱</a></li>
+      <li><a href="{% url 'pages:phira' %}">Phira 工具</a></li>
+      <li><a href="{% url 'pages:phizone' %}">PhiZone 工具</a></li>
+      <li><a href="{% url 'pages:notanote' %}">Notanote 工具</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>其他</h3>
+    <ul>
+      <li><a href="{% url 'pages:posts_index' %}">帖子</a></li>
+      <li><a href="{% url 'pages:bookshelf' %}">书架</a></li>
+      <li><a href="{% url 'pages:randomnum' %}">随机数生成</a></li>
+    </ul>
+  </section>
+
+</nav>
+
+<section id="friendly-links">
+  <h2>友情链接</h2>
+  <ul>
+    <li><a href="https://renya.mhtlim.top/"><img src="https://mhtlim.top/favicon.ico" /><div><p>Re Nya Profiler</p><p>Milthm 查分器</p></div></a></li>
+    <li><a href="https://carlsky.cn"><img src="https://carlsky.cn/assets/avatar-CHdCTh7s.webp" /><div><p>Sky 的个人主页</p><p>-</p></div></a></li>
+    <li><a href="https://xw.pw"><img src="https://xw.pw/img/tx.png" /><div><p>Guf's Blog</p><p>一个喜欢打666的小菜鸡</p></div></a></li>
+    <li><a href="https://blog.xzadudu179.top"><img src="https://image.179.life/images/avatar.png" /><div><p>XME Notes Library</p><p>xzadudu179 的小窝</p></div></a></li>
+    <li><a href="https://blog.xhsr.org.cn"><img src="https://blog.xhsr.org.cn/wp-content/uploads/2025/12/fy-head.jpg" /><div><p>星鸿的博客</p><p>享受获取新知带来的喜悦。</p></div></a></li>
+  </ul>
+</section>
+
+<section>
+
+  <h2>文章推荐</h2>
+
+  <div class="article-card-container">
+
+    <div class="card article-card">
+      <a class="link-dark" href="{% url 'pages:posts' id=5 %}">
+        <div class="card-body">
+          <h3 class="card-title">Python bezier 库超详细教程</h3>
+          <p class="card-text"><time datetime="2024-10-02">2024年10月2日</time></p>
+        </div>
+      </a>
+    </div>
+
+    <div class="card article-card">
+      <a class="link-dark" href="{% url 'pages:posts' id=9 %}">
+        <div class="card-body">
+          <h3 class="card-title">Phira API 非官方文档</h3>
+          <p class="card-text"><time datetime="2026-01-21">2026年1月21日</time></p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2>最新帖子</h2>
+
+  <div class="article-card-container">
+
+  {% for post in latest_posts %}
+    <div class="card article-card">
+      <a class="link-dark" href="{% url 'pages:posts' id=post.id %}">
+        <div class="card-body">
+          <h3 class="card-title">{{ post.title }}</h3>
+          <p class="card-text"><time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date }}</time></p>
+        </div>
+      </a>
+    </div>
+  {% endfor %}
+
+    <p class="text-center font-size-large"><a href="{% url 'pages:posts_index' %}">查看所有帖子</a></p>
+
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}

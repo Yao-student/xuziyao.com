@@ -1,0 +1,42 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}书架{% endblock %}
+
+{% block res %}<link rel="stylesheet" href="{% static 'css/sections.css' %}" />{% endblock %}
+
+{% block header %}书架{% endblock %}
+
+{% block content %}
+
+<nav>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">首页</a></li>
+    <li class="breadcrumb-item active">书架</li>
+  </ol>
+</nav>
+
+<hr />
+
+<div class="d-flex flex-wrap justify-content-around">
+{% for book in books %}
+  <div class="card chart-card">
+    <div>
+    {% with forloop.counter|stringformat:'s' as id %}
+      <img class="card-img-top" src="{% static 'bookshelf/covers/'|add:id|add:'.jpg' %}" alt="{{ book.title }} 封面" />
+    {% endwith %}
+    </div>
+    <div class="card-body">
+    {% with forloop.counter|stringformat:'s' as id %}
+      <h3 class="card-title"><a class="link-dark" href="{% static 'bookshelf/'|add:id|add:'.pdf' %}">{{ book.title }}</a></h3>
+    {% endwith %}
+      <p class="card-text"><b>作者</b>：{{ book.author }}</p>
+      <p class="card-text"><b>出版社</b>：{{ book.publisher }}</p>
+      <p class="card-text"><b>版次</b>：{{ book.edition }}</p>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}

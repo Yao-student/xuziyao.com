@@ -1,0 +1,9 @@
+{% extends 'pages/base.html' %}
+
+{% block header %}尧尧的网站{% endblock %}
+
+{% block content %}
+  <h1 class="text-center margin-3">{% block status %}{% endblock %}</h1>
+  <h2 class="text-center margin-3">{% block description %}{% endblock %}</h2>
+  <p class="text-center margin-3">{% block extra %}{{ extra }}{% endblock %}</h2>
+{% endblock %}

@@ -1,0 +1,791 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Notanote 查分器{% endblock %}
+
+{% block res %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/3.0.5/js.cookie.min.js"></script>
+    <link rel="stylesheet" href="{% static 'css/sections.css' %}" />
+{% endblock %}
+
+{% block header %}Notanote 查分器{% endblock %}
+
+{% block content %}
+
+<nav>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">首页</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'pages:notanote' %}">Notanote 工具</a></li>
+    <li class="breadcrumb-item active">Notanote 查分器</li>
+  </ol>
+</nav>
+
+<hr />
+
+<p><b>友情链接</b>：<a href="https://renya.mhtlim.top/">Milthm 查分器</a> | <a href="https://www.rankhub.cc">RankHub</a></p>
+
+<p><b>QQ 交流群</b>：<a href="https://qm.qq.com/q/s03NyJX1x6">大松的小窝</a></p>
+
+<hr />
+
+<nav>
+  <ul class="tabs">
+    <li><a href="#analyser" class="link-dark">查分器</a></li>
+    <li><a href="#ranking-list" class="link-dark">排行榜</a></li>
+    <li><a href="#rank" class="link-dark">Rank 计算</a></li>
+  </ul>
+</nav>
+
+<hr />
+
+<section class="tab-page-container">
+
+  <section id="analyser" class="tab-page default">
+
+    <p class="font-size-large color-red"><strong>请先阅读 <a href="{% url 'pages:notanote_best_instruction' %}">使用说明</a>！！！</strong></p>
+
+    <form id="form-analyser" class="form">
+      {% csrf_token %}
+      <p>
+      <label for="mode" class="form-label">模式:</label>
+      <select id="mode" class="form-control" value="best31" required>
+        <option value="best31">Best31</option>
+        <option value="ap31">AP31</option>
+        <option value="fc31">FC31</option>
+        <option value="apfc31">AP&FC31</option>
+        <option value="almostap31">性歌31</option>
+      </select>
+      </p>
+      <p>
+        <label for="overflow-amount" class="form-label">溢出记录数:</label>
+        <input type="number" id="overflow-amount" class="form-control" value="6" min="3" max="12" step="1" required>
+      </p>
+      <p>
+      <label for="background" class="form-label">背景:</label>
+      <select class="form-control" name="background" id="background" required>
+        <option value="default">默认</option>
+        <option value="corridor">走廊</option>
+        <option value="sakura">樱花</option>
+        <option value="bluescales">青龙城</option>
+        <option value="dormplex">道士公寓</option>
+        <option value="skylotus-camp">星垂寨</option>
+        <option value="koranth-2-b">科朗2-B</option>
+        <option value="koranth-2-c">科朗2-C</option>
+        <option value="ESTANU">ESTANU</option>
+      </select>
+      </p>
+      <p>
+        <input type="checkbox" id="anonymous" name="anonymous" value="anonymous" />
+        <label for="anonymous">参与排行榜时匿名</label>
+      </p>
+      <p>
+        <input type="checkbox" id="save" name="save" value="save" checked />
+        <label for="save">在网站上记录存档（将用于之后上线的生成上次查分结果功能）</label>
+      </p>
+      <p>
+        <input type="checkbox" id="backup" name="backup" value="backup" checked />
+        <label for="backup">下载存档备份</label>
+      </p>
+      <button type="submit" class="btn btn-primary">查分</button>
+      <button type="button" class="btn btn-primary" name="auth">授权</button>
+      <button type="button" class="btn btn-primary" name="cancel-auth">取消授权</button>
+    </form>
+
+  </section>
+
+  <section id="ranking-list" class="tab-page">
+
+    <form id="form-ranking-list" class="form">
+      {% csrf_token %}
+      <p>
+        排名范围:
+        <input type="number" id="start" name="start" value="1" min="1" step="1" />
+        <input type="number" id="end" name="end" value="100" min="1" step="1" />
+        <button type="submit" class="btn btn-primary">查询</button>
+      </p>
+    </form>
+
+    <p><strong>你的排名: <span id="user-ranking"></span></strong></p>
+
+    <table id="ranking-list" class="table table-striped">
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>用户名</th>
+          <th>昵称</th>
+          <th>Nrk</th>
+          <th>时间</th>
+        </tr>
+      </thead>
+      <tbody id="ranking-list-body">
+      </tbody>
+    </table>
+
+  </section>
+
+  <section id="rank" class="tab-page">
+
+    <form id="form-rank" class="form">
+      {% csrf_token %}
+      <p>
+        <label for="difficulty" class="form-label">定数:</label>
+        <input type="number" name="diff" class="form-control" id="diff" min="1.0" step="0.1" required>
+      </p>
+      <p>
+        <label for="acc" class="form-label">准确率:</label>
+        <input type="number" name="acc" class="form-control" id="acc" min="0" max="100" step="0.01" required>
+        <span>%</span>
+      </p>
+      <button type="submit" class="btn btn-primary">计算</button>
+    </form>
+
+  </section>
+
+<hr />
+
+<h2>感谢</h2>
+
+<ul>
+  <li><a href="https://carlsky.cn">Sky</a>（Notanote 程序组成员）</li>
+  <li><a href="https://space.bilibili.com/439775291">qm</a>（Notanote 前主策划）</li>
+</ul>
+
+{% endblock %}
+
+{% block script %}
+
+<script>
+
+    // Analyser
+
+    const formAnalyser = document.forms['form-analyser'];
+
+    // Store the user info settings
+    document.querySelectorAll('#mode, #overflow-amount, #background').forEach(formControl => {
+        formControl.value = Cookies.get(formControl.id) || formControl.value;
+        formControl.onchange = () => {
+            Cookies.set(formControl.id, formControl.value, {expires: 180});
+        }
+    });
+    
+    document.querySelectorAll('#anonymous, #save, #backup').forEach(formControl => {
+        formControl.checked = Cookies.get(formControl.id) ? Cookies.get(formControl.id) == 'true' : formControl.checked;
+        formControl.onchange = () => {
+            Cookies.set(formControl.id, formControl.checked, {expires: 180});
+        }
+    });
+
+    // Authorization
+    document.querySelector('[name="auth"]').onclick = async () => {
+        var response = await fetch('{% url "pages:notanote_best" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formAnalyser['csrfmiddlewaretoken'].value
+            },
+            body: JSON.stringify({
+                action: 'auth'
+            })
+        });
+        var responseData = await response.json();
+        window.location.href = `https://nano.notanote.cn/authorize?auth-session=${responseData.auth_session}`;
+    };
+
+    // Cancel authorization
+    document.querySelector('[name="cancel-auth"]').onclick = async () => {
+        var response = await fetch('{% url "pages:notanote_best" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formAnalyser['csrfmiddlewaretoken'].value
+            },
+            body: JSON.stringify({
+                action: 'cancel-auth'
+            })
+        });
+        var responseData = await response.json();
+        alert(responseData['response']);
+    };
+
+    // Analyse
+    formAnalyser.onsubmit = async e => {
+        e.preventDefault();
+
+        document.getElementById('best-image')?.remove();
+
+        var response = await fetch('{% url "pages:notanote_best" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formAnalyser['csrfmiddlewaretoken'].value
+            },
+            body: JSON.stringify({
+                action: 'analyse'
+            })
+        });
+        var responseData = await response.json();
+
+        if (responseData['error']) {
+            alert(`错误：${responseData['error']}`);
+            return;
+        }
+
+        // Record class
+        class Record {
+            constructor(index, song, songId, colour, level, diff, score, scoreRank, perfect, good, bad, miss, acc, rank) {
+                this.index = index;
+                this.song = song;
+                this.songId = songId;
+                this.colour = colour;
+                this.level = level;
+                this.level_id = level.toLowerCase();
+                this.diff = diff;
+                this.score = score;
+                this.scoreRank = scoreRank;
+                this.perfect = perfect;
+                this.good = good;
+                this.bad = bad;
+                this.miss = miss;
+                this.acc = acc;
+                this.rank = rank;
+            }
+        }
+
+        // Show the canvas after all images are loaded
+        function showCanvas(loadProgress) {
+            fullProgress = 4 + (b31.length + overflow.length) * 2;
+            document.getElementById('loading-tip').textContent = `生成图片中… (${loadProgress}/${fullProgress})`;
+            if (loadProgress == fullProgress) {
+                document.getElementById('loading-tip').remove();
+                canvas.toBlob((blob) => {
+                    const img = document.createElement("img");
+                    img.id = 'best-image';
+                    img.style.width = 'min(100%, 600px)';
+                    const url = URL.createObjectURL(blob);
+                    img.src = url;
+                    formAnalyser.after(img);
+                });
+            }
+        }
+
+        // Ellipsis the text if it is too long
+        function textEllipsis(text, maxWidth) {
+            const ellipsis = '…';
+            const ellipsisWidth = ctx.measureText(ellipsis).width;
+
+            if (ctx.measureText(text + ellipsis).width <= maxWidth) { return text; }
+
+            let left = 0;
+            let right = text.length;
+            let mid = Math.floor((left + right) / 2);
+            while (left <= right) {
+                const width = ctx.measureText(text.slice(0, mid)).width;
+                if (width + ellipsisWidth <= maxWidth) {
+                    left = mid + 1;
+                } else {
+                    right = mid - 1;
+                }
+                mid = Math.floor((left + right) / 2);
+            }
+            return text.slice(0, right) + ellipsis;
+        }
+
+        // Draw a rounded rectangle
+        function roundedRect(left, top, width, height, radius) {
+            const right = left + width;
+            const bottom = top + height;
+            ctx.beginPath();
+            ctx.moveTo(left + width / 2, top);
+            ctx.arcTo(right, top, right, bottom, radius);
+            ctx.arcTo(right, bottom, left, bottom, radius);
+            ctx.arcTo(left, bottom, left, top, radius);
+            ctx.arcTo(left, top, right, top, radius);
+        }
+
+        // Draw a record card
+        function drawRecord(record, overflow) {
+
+            // Calculate the top-left position of the record card
+            const baseIndex = overflow ? (record.index - 32) : (record.index - 1);
+            const baseRecordY = overflow ? 1830 : 380;
+            const recordX = [50, 460, 870][baseIndex % 3];
+            const recordY = baseRecordY + Math.floor(baseIndex / 3) * 130;
+
+            // Calculate the top, left, right, bottom positions of the record card
+            const left = recordX;
+            const top = recordY;
+            const right = left + 400;
+            const bottom = top + 110;
+
+            // Set the record card shadow
+            ctx.shadowColor = ['#0000007F', '#00FFFF7F', '#FFD7007F'][+(record.acc == 100) + (record.score == 1000000)]; // Set the special shadow color of FC and AP
+            ctx.shadowOffsetX = ctx.shadowOffsetY = 7.5;
+            ctx.shadowBlur = 2.5;
+
+            // Draw the record card background
+            roundedRect(recordX, recordY, 400, 110, 10);
+            ctx.fillStyle = {'White': 'whitesmoke', 'Black': 'dimgray', 'Red': 'salmon', 'Blue': 'skyblue', 'Green': 'mediumseagreen', 'Yellow': 'khaki'}[record.colour]; // Set different background color for different level
+            ctx.fill();
+
+            // Clear the shadow
+            ctx.shadowOffsetX = ctx.shadowOffsetY = 0;
+            ctx.shadowBlur = 0;
+            ctx.shadowColor = 'transparent';
+
+            // Add a gradient to the background
+            const gradient = ctx.createLinearGradient(left, 0, right, 0);
+            gradient.addColorStop(0, '#FFFFFFC8');
+            gradient.addColorStop(1, '#FFF0');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Draw the illustration
+            const illustration = new Image();
+            illustration.onerror = function() {
+                alert(`${record.songId} 曲绘加载失败`);
+                loadProgress++;
+                showCanvas(loadProgress);
+            };
+            illustration.src = `/static/notanote/illustrations/${record.songId}.jpg`;
+            illustration.onload = () =>  {
+                ctx.save();
+                roundedRect(left + 7.5, top + 7.5, 95, 95, 10);
+                ctx.clip();
+                ctx.drawImage(illustration, left + 7.5, top + 7.5, 95, 95);
+                ctx.restore();
+                loadProgress++;
+                showCanvas(loadProgress);
+            };
+
+            // Set the unified text style
+            const fontFamily = '"MaoKenTangYuan"'
+            ctx.fillStyle = 'black';
+
+            // Draw the index
+            ctx.font = '20px ' + fontFamily;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('#' + record.index, right - 7.5, bottom - 7.5);
+
+            // Draw the song name, colour, level, the difficulty, the accuracy and the rank
+            ctx.font = '16.5px ' + fontFamily;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(textEllipsis(record.song, 282.5), left + 110, top + 7.5);
+            ctx.fillText(`${record.colour} ${record.level} ${record.diff.toFixed(1)}`, left + 110, top + 31.5);
+            ctx.textAlign = 'right';
+            ctx.fillText(`${record.acc.toFixed(3)}% → ${record.rank.toFixed(3)}`, right - 7.5, top + 31.5);
+
+            // Draw the score and the judgment counts
+            ctx.font = '23px ' + fontFamily;
+            ctx.textAlign = 'left';
+            ctx.fillText(String(record.score).padStart(7, "0"), left + 110, top + 55.5);
+            ctx.font = '16.5px ' + fontFamily;
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(`${record.perfect} - ${record.good} - ${record.bad} - ${record.miss}`, left + 110, bottom - 7.5);
+
+            // Draw the score rank icon
+            const scoreRankIcon = new Image();
+            scoreRankIcon.onerror = function() {
+                alert(`${record.scoreRank} 评级图标加载失败`);
+                loadProgress++;
+                showCanvas(loadProgress);
+            };
+            scoreRankIcon.src = `/static/notanote/score_ranks/${record.scoreRank}.png`;
+            scoreRankIcon.onload = () =>  {
+                ctx.drawImage(scoreRankIcon, right - 120, bottom - 60, 60, 60);
+                loadProgress++;
+                showCanvas(loadProgress);
+            };
+        }
+
+        var b31, overflow, canvas, ctx, loadProgress;
+
+        const save = responseData['save'];
+        const songInfoList = responseData['song_info_list']['Response']['Data'];
+        const userInfo = responseData['user_info']['Response']['Data'];
+        console.log(save);
+
+        // Parse the score file
+        try {
+
+            // Traverse each record
+            var records = {};
+            var fcAmount = {'TL': 0, 'SY': 0, 'NT': 0};
+            var apAmount = {'TL': 0, 'SY': 0, 'NT': 0};
+            for (let chartId in save['ScoresCommon']) {
+
+                // Read and calculate the record info
+                const chartScore = save['ScoresCommon'][chartId];
+                const [songId, colour, level] = chartId.split('_');
+                if (songId in ['Tutorial', 'TECH']) {
+                    continue;
+                }
+                const songInfo = songInfoList.find(song => song['songid'] == songId);
+                if (!songInfo) {
+                    alert(`${songId} 不在曲目ID列表中`);
+                    continue;
+                }
+                const songName = songInfo['songName'];
+                const diff = (songInfo['supportedDifficulty'][colour] != undefined) ? Number(songInfo['supportedDifficulty'][colour][level]) : 0;
+                const perfect = chartScore['PerfectNum'];
+                const good = chartScore['GoodNum'];
+                const bad = chartScore['BadNum'];
+                const miss = chartScore['MissNum'];
+                const noteNum = perfect + good + bad + miss;
+                const score = chartScore['HighestScore'] ? chartScore['HighestScore'] : 1000000 * (perfect + good) / noteNum;
+                const goodAccSum = chartScore['GoodAccSum'];
+                const acc = (perfect + goodAccSum) / noteNum;
+                const rank = (Math.E ** (acc - 0.5) -1 ) / (Math.E ** 0.5 - 1) * (diff + 5);
+
+                // Count the FC and AP amount
+                if (acc == 1) {
+                    apAmount[level]++;
+                } else if (score == 1000000) {
+                    fcAmount[level]++;
+                }
+
+                // Find the records matched the condition
+                const mode = formAnalyser['mode'].value;
+                switch (mode) {
+                    case 'best31':
+                        var recordFilter = (acc >= 0.5) && (!(`${songId}` in records) || (rank > records[`${songId}`].rank));
+                        var recordKey = `${songId}`;
+                        break;
+                    case 'ap31':
+                        var recordFilter = acc == 1;
+                        var recordKey = `${chartId}`;
+                        break;
+                    case 'fc31':
+                        var recordFilter = (score == 1000000) & (acc != 1);
+                        var recordKey = `${chartId}`;
+                        break;
+                    case 'apfc31':
+                        var recordFilter = score == 1000000;
+                        var recordKey = `${chartId}`;
+                        break;
+                    case 'almostap31':
+                        var recordFilter = good + bad + miss == 1;
+                        var recordKey = `${chartId}`;
+                        break;
+                }
+                if (recordFilter) {
+
+                    // Calculate the score rank
+                    if (acc == 1) { scoreRank = 'X'; }
+                    else if (score == 1000000) { scoreRank = 'S_FC'; }
+                    else if (score >= 990000) { scoreRank = 'S'; }
+                    else if (score >= 975000) { scoreRank = 'A_plus'; }
+                    else if (score >= 955000) { scoreRank = 'A'; }
+                    else if (score >= 940000) { scoreRank = 'A_minus'; }
+                    else if (score >= 920000) { scoreRank = 'B'; }
+                    else if (score >= 900000) { scoreRank = 'C'; }
+                    else { scoreRank = 'F'; }
+
+                    // Append the record  
+                    records[recordKey] = new Record(0, songName, songId, colour, level, diff, score, scoreRank, perfect, good, bad, miss, acc * 100, rank);
+                }
+            }
+
+            // Sort the records
+            records = Object.values(records);
+            records.sort((a, b) => b.rank - a.rank);
+            for (let i = 0; i < records.length; i++) {
+                records[i].index = i + 1;
+            }
+            b31 = records.slice(0, 31);
+            overflow = records.slice(31, 31 + Number(formAnalyser['overflow-amount'].value));
+
+            // Calculate the Nrk
+            var rankTimesWeightSum = 0
+            for (let i in b31) {
+                rankTimesWeightSum += b31[i].rank * (1 - 0.02 * i);
+            }
+            var nrk = (rankTimesWeightSum / 22).toFixed(3);
+        } catch (error) {
+            alert('存档文件解析失败：' + error.message);
+            return;
+        }
+
+        // Show the loading tip
+        document.getElementById('best-image')?.remove();
+        document.getElementById('loading-tip')?.remove();
+        const loadingTip = document.createElement('p');
+        loadingTip.id = 'loading-tip';
+        loadingTip.textContent = '生成图片中…';
+        formAnalyser.after(loadingTip);
+
+        try {
+            // Generate the image
+            canvas = document.createElement('canvas');
+            canvas.id = 'canvas';
+            canvas.width = 1320;
+            canvas.height = overflow.length ? 1960 + (Math.floor((overflow.at(-1).index - 32) / 3) + 1) * 130 : 1960;
+            ctx = canvas.getContext('2d');
+
+            loadProgress = 0;
+
+            // Draw the background image
+            const font = new FontFace('MaoKenTangYuan', 'url("/static/fonts/MaoKenTangYuan.ttf")');
+            font.load().then(loadedFont => {
+                document.fonts.add(loadedFont);
+
+                const bg = new Image();
+                bg.onerror = function() {
+                    alert('背景加载失败');
+                    loadProgress++;
+                    showCanvas(loadProgress);
+                };
+                bg.src = `/static/notanote/backgrounds/${formAnalyser['background'].value}.png`;
+                bg.onload = async () => {
+                    const bgHeight = 1320 / bg.width * bg.height;
+                    const bgWidth = canvas.height / bg.height * bg.width;
+                    if (bgHeight > canvas.height) {
+                        ctx.drawImage(bg, 0, 0, 1320, bgHeight);
+                    } else {
+                        ctx.drawImage(bg, 0, 0, bgWidth, canvas.height);
+                    }
+
+                    // Draw the notanote logo
+                    const logo = new Image();
+                    logo.onerror = function() {
+                        alert('Notanote Logo 加载失败');
+                        loadProgress++;
+                        showCanvas(loadProgress);
+                    };
+                    logo.src = '/static/notanote/logo.png';
+                    logo.onload = () =>  {
+                        ctx.drawImage(logo, 50, 50, 45 / logo.height * logo.width, 45);
+                        loadProgress++;
+                        showCanvas(loadProgress);
+                    };
+
+                    // Draw the title
+                    const fontFamily = '"MaoKenTangYuan"';
+                    ctx.font = '55px ' + fontFamily;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = 'white';
+                    ctx.fillText(formAnalyser['mode'].options[formAnalyser['mode'].selectedIndex].text, 430, 73);
+
+                    // Draw the left line of the user info
+                    ctx.strokeStyle = 'white';
+                    ctx.lineWidth = 10;
+                    ctx.beginPath();
+                    ctx.moveTo(65, 125);
+                    ctx.lineTo(65, 345);
+                    ctx.stroke();
+
+                    // Draw the avatar
+                    const avatar = new Image();
+                    avatar.crossOrigin = 'anonymous';
+                    avatar.onerror = function() {
+                        alert('头像加载失败');
+                        loadProgress++;
+                        showCanvas(loadProgress);
+                    };
+                    avatar.src = `https://nano.notanote.cn/nano/images/avatar/${userInfo['Avatar']}.webp`;
+                    avatar.onload = () => {
+                        ctx.drawImage(avatar, 100, 125, 100, 100);
+                        loadProgress++;
+                        showCanvas(loadProgress);
+                    }
+
+                    // Draw the username
+                    ctx.font = '50px ' + fontFamily;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'top';
+                    ctx.fillStyle = 'white';
+                    ctx.fillText(userInfo['NickName'], 250, 125);
+
+                    // Draw the Nrk
+                    ctx.font = '40px ' + fontFamily;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'bottom';
+                    ctx.fillStyle = 'white';
+                    ctx.fillText('Nrk: ' + nrk, 250, 225);
+
+                    // Draw the FC and AP amount
+                    ctx.font = '25px ' + fontFamily;
+                    ctx.textBaseline = 'top';
+                    ctx.fillText('FC', 100, 285);
+                    ctx.fillText('AP', 100, 320);
+                    ctx.textAlign = 'center';
+                    let borderX = 150;
+                    for (let difficulty of ['TL', 'SY', 'NT']) {
+                        ctx.fillText('|', borderX, 250);
+                        ctx.fillText('|', borderX, 285);
+                        ctx.fillText('|', borderX, 320);
+                        ctx.fillText(difficulty, borderX + 40, 250);
+                        ctx.fillText(fcAmount[difficulty], borderX + 40, 285);
+                        ctx.fillText(apAmount[difficulty], borderX + 40, 320);
+                        borderX += 80;
+                    }
+
+                    // Draw the character
+                    const character = new Image();
+                    const characterId = save['SelectedRoleId'];
+                    const skinId = save['RoleSelectedSkinIndex'][characterId] | 0;
+                    character.onerror = function() {
+                        alert('角色加载失败');
+                        loadProgress++;
+                        showCanvas(loadProgress);
+                    };
+                    character.src = `/static/notanote/characters/${characterId}_${skinId}.png`;
+                    character.onload = function() {
+                        const characterWidth = 500 / character.height * character.width;
+                        ctx.drawImage(character, 1000 - characterWidth / 2, 25, characterWidth, 500);
+
+                        // Draw the B31 records
+                        for (let record of b31) { drawRecord(record); }
+
+                        loadProgress++;
+                        showCanvas(loadProgress);
+                    };
+
+                    // Draw the dividing line
+                    ctx.strokeStyle = 'white';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(50, 1810);
+                    ctx.lineTo(1270, 1810);
+                    ctx.stroke();
+
+                    // Draw the overflow records
+                    for (let record of overflow) { drawRecord(record, true); }
+
+                    // Draw the website watermark
+                    ctx.font = '40px ' + fontFamily;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = 'white';
+                    ctx.fillText('xuziyao.com/notanote/best/', 660, canvas.height - 75);
+
+                    loadProgress++;
+                    showCanvas(loadProgress);
+                }
+            });
+        } catch (error) {
+            alert('生成图片时发生错误：' + error.message);
+            document.getElementById('loading-tip')?.remove();
+        }
+
+        // Record the user data
+        fetch('{% url "pages:notanote_best" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formAnalyser['csrfmiddlewaretoken'].value
+            },
+            body: JSON.stringify({
+                action: 'record-user-data',
+                userInfo: {
+                    'username': userInfo['Name'],
+                    'nickname': userInfo['NickName'],
+                    'anonymous': formAnalyser['anonymous'].checked,
+                    'nrk': nrk,
+                    'save': formAnalyser['save'].checked ? save : {}
+                }
+            })
+        })
+            .then(response => {
+            if (!response.ok) {
+                return response.text().then(html => {
+                    document.open();
+                    document.write(html);
+                    document.close();
+                });
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data['error']) {
+                alert(`记录用户数据失败：${data['error']}`);
+                return;
+            }
+        });
+
+        if (formAnalyser['backup'].checked) {
+            const saveLink = document.createElement('a');
+            const saveBlob = new Blob([JSON.stringify(save)], { type: 'application/json' });
+            saveLink.href = URL.createObjectURL(saveBlob);
+            saveLink.download = `SaveBackup_${new Date().toLocaleString('zh-CN').replace(/[\/\s:]/g, '')}.json`;
+            saveLink.click();
+            URL.revokeObjectURL(saveLink.href);
+        }
+    };
+
+    // Ranking List
+
+    const formRankingList = document.forms['form-ranking-list'];
+
+    formRankingList.onsubmit = async e => {
+        e.preventDefault();
+
+        var response = await fetch('{% url "pages:notanote_best" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': formRankingList['csrfmiddlewaretoken'].value
+            },
+            body: JSON.stringify({
+                action: 'get-ranking-list',
+                range: [+formRankingList['start'].value, +formRankingList['end'].value]
+            })
+        });
+        if (!response.ok) {
+            const html = await response.text();
+            document.open();
+            document.write(html);
+            document.close();
+            return;
+        }
+        var responseData = await response.json();
+        if (responseData['error']) {
+            alert(`${responseData['error']}`);
+            return;
+        }
+        const rankingList = responseData['ranking_list'];
+        const rankingListBody = document.getElementById('ranking-list-body');
+        rankingListBody.innerHTML = '';
+        rankingList.forEach((user, index) => {
+            const userRow = document.createElement('tr');
+            userRow.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${user['anonymous'] ? '匿名用户' : user['username']}</td>
+                <td>${user['anonymous'] ? '匿名用户' : user['nickname']}</td>
+                <td>${user['nrk']}</td>
+                <td>${new Date(user['time']).toLocaleString('zh-CN')}</td>
+            `;
+            rankingListBody.appendChild(userRow);
+        });
+        const userRanking = responseData['user_ranking'];
+        document.getElementById('user-ranking').textContent = userRanking ? userRanking : '无记录';
+    };
+
+    // Rank Calculation
+
+    const formRank = document.forms['form-rank'];
+
+    formRank.onsubmit = e => {
+        e.preventDefault();
+
+        const diff = +formRank['diff'].value;
+        const acc = +formRank['acc'].value / 100;
+        document.getElementById('result')?.remove();
+        if (acc >= 0.5) {
+            const rank = ((Math.E ** (acc - 0.5) - 1) / (Math.E ** 0.5 - 1) * (diff + 5)).toFixed(3);
+            document.getElementById('result')?.remove();
+            const result = document.createElement('p');
+            result.id = 'result';
+            result.textContent = `Rank: ${rank}`;
+            formRank.after(result);
+        } else {
+            alert('准确率低于 50% 时无 Rank');
+        }
+    };
+
+</script>
+
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}

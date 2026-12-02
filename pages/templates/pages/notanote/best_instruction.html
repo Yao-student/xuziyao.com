@@ -1,0 +1,36 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Notanote 查分器使用说明{% endblock %}
+
+{% block res %}<link rel="stylesheet" href="{% static 'css/articles.css' %}" />{% endblock %}
+
+{% block header %}Notanote 查分器使用说明{% endblock %}
+
+{% block content %}
+
+<nav>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">首页</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'pages:notanote' %}">Notanote 工具</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'pages:notanote_best' %}">Notanote 查分器</a></li>
+    <li class="breadcrumb-item active">Notanote 查分器使用说明</li>
+  </ol>
+</nav>
+
+<hr />
+
+<article>
+
+  <h1>Notanote 查分器使用说明</h1>
+
+  <p>本查分器通过调用 Nano API 获取玩家信息，使用前请先 <a href="https://nano.notanote.cn/signup">注册 Nano 账号</a>。如果发现查分图上信息不是最新，请在游戏内的“设置—账号设置”中将本地存档上传至云存档。</p>
+
+  <p>查分图说明：</p>
+
+  <p>图片最上方有你的个人信息，用户名和头像为你在 Nano 账户中设置的信息，角色是你在游戏内选择的角色。下面则是你的游玩记录。白色横线下方是第31个开外的游玩记录，显示数量可以在表单中自行调整。每张游玩记录卡片上标注了曲目信息与成绩（Acc右侧箭头指向的数字代表这张谱面的Rank），右下方有阴影为青色表示FC，阴影为金色表示AP。</p>
+
+</article>
+
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}

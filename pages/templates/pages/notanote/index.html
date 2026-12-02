@@ -1,0 +1,41 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Notanote 工具{% endblock %}
+
+{% block res %}<link rel="stylesheet" href="{% static 'css/sections.css' %}" />{% endblock %}
+
+{% block header %}Notanote 工具{% endblock %}
+
+{% block content %}
+
+<nav>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">首页</a></li>
+    <li class="breadcrumb-item active">Notanote 工具</li>
+  </ol>
+</nav>
+
+<hr />
+
+<div class="link-card-container">
+
+  <div class="card link-card card-bg-notanote">
+    <a href="{% url 'pages:notanote_best' %}" class="link-light">
+      <div class="card-body">
+        <h3 class="card-title">Notanote 查分器</h3>
+      </div>
+    </a>
+  </div>
+
+  <div class="card link-card card-bg-notanote">
+    <a href="{% url 'pages:notanote_pcdownload' %}" class="link-light">
+      <div class="card-body">
+        <h3 class="card-title">Notanote PC 端下载</h3>
+      </div>
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block page_pv %}<span id="vercount_value_page_pv"></span>{% endblock %}
