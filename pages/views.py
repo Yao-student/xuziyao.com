@@ -297,8 +297,9 @@ def notanote_best(request):
                     user.anonymous = anonymous
                     user.nrk = nrk
                     user.save_data = save
+                    user.time = datetime.now()
                 else:
-                    user = NotanoteUserData(username=username, nickname=nickname, anonymous=anonymous, nrk=nrk, save_data=save)
+                    user = NotanoteUserData(username=username, nickname=nickname, anonymous=anonymous, nrk=nrk, save_data=save, time=datetime.now())
                 user.save()
             except Exception as e:
                 return JsonResponse({'error': str(e)})

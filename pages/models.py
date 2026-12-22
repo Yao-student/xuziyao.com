@@ -26,7 +26,7 @@ class NotanoteUserData(models.Model):
     anonymous = models.BooleanField(default=False)
     nrk = models.FloatField()
     save_data = models.JSONField(blank=True)
-    time = models.DateTimeField(default=datetime.now)
+    time = models.DateTimeField()
 
     class Meta:
         verbose_name_plural = 'Notanote user data'
